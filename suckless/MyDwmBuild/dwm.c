@@ -4428,7 +4428,18 @@ togglefloating(const Arg *arg)
 			resize(c, c->sfx, c->sfy, c->sfw, c->sfh, 0);
 		} else
 		#endif // SAVEFLOATS_PATCH // EXRESIZE_PATCH
-		resize(c, c->x, c->y, c->w, c->h, 0);
+		//resize(c, c->x, c->y, c->w, c->h, 0);
+    //
+    {
+			int nw = c->mon->ww * 60 / 100;
+			int nh = c->mon->wh * 60 / 100;
+			resize(c,
+				c->mon->wx + (c->mon->ww - nw) / 2 - c->bw,
+				c->mon->wy + (c->mon->wh - nh) / 2 - c->bw,
+				nw - 2 * c->bw, nh - 2 * c->bw, 0);
+		}
+
+
 	#if SAVEFLOATS_PATCH || EXRESIZE_PATCH
 	} else {
 		/* save last known float dimensions */
