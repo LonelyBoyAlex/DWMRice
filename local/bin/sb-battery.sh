@@ -3,7 +3,7 @@
 # ── Hellwal────────────────────────────────────────────────────────────────────
 . "$HOME/.cache/hellwal/colors.sh"
 FG="$color15"
-BG="$color1"
+BG="$color8"
 
 battery=/sys/class/power_supply/BAT0
 [ ! -d "$battery" ] && battery=/sys/class/power_supply/BAT1

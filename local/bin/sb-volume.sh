@@ -5,17 +5,17 @@
 FG="$color8"
 
 # Invert color6 manually
-invert_hex() {
-    hex="${1#'#'}"  # strip #
-    r=$((16#${hex:0:2} ^ 255))
-    g=$((16#${hex:2:2} ^ 255))
-    b=$((16#${hex:4:2} ^ 255))
-    printf "#%02x%02x%02x" $r $g $b
-}
+#  invert_hex() {
+#    hex="${1#'#'}"  # strip #
+#    r=$((16#${hex:0:2} ^ 255))
+#    g=$((16#${hex:2:2} ^ 255))
+#    b=$((16#${hex:4:2} ^ 255))
+#    printf "#%02x%02x%02x" $r $g $b
+#}
 BG=$color6
 
 # Requires: pamixer
-sleep 0.25s
+sleep .2s
 vol=$(pamixer --get-volume)
 muted=$(pamixer --get-mute)
 
