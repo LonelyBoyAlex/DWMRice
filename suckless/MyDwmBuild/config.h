@@ -18,15 +18,15 @@ static const char *prev[]      = { "playerctl", "previous",   NULL };
 /* appearance */
 #if ROUNDED_CORNERS_PATCH
 static const unsigned int borderpx       = 0;   /* border pixel of windows */
-static const int corner_radius           = 10;
+static const int corner_radius           = 0;
 #else
-static const unsigned int borderpx       = 3;   /* border pixel of windows */
+static const unsigned int borderpx       = 2;   /* border pixel of windows */
 #endif // ROUNDED_CORNERS_PATCH
 #if BAR_BORDER_PATCH
 /* This allows the bar border size to be explicitly set separately from borderpx.
  * If left as 0 then it will default to the borderpx value of the monitor and will
  * automatically update with setborderpx. */
-static const unsigned int barborderpx    = 3;  /* border pixel of bar */
+static const unsigned int barborderpx    = 0;  /* border pixel of bar */
 #endif // BAR_BORDER_PATCH
 static const unsigned int snap           = 32;  /* snap pixel */
 #if SWALLOW_PATCH
@@ -39,10 +39,10 @@ static const int scalepreview            = 4;        /* Tag preview scaling */
 static int nomodbuttons                  = 1;   /* allow client mouse button bindings that have no modifier */
 #endif // NO_MOD_BUTTONS_PATCH
 #if VANITYGAPS_PATCH
-static const unsigned int gappih         = 10;  /* horiz inner gap between windows */
-static const unsigned int gappiv         = 10;  /* vert inner gap between windows */
-static const unsigned int gappoh         = 15;  /* horiz outer gap between windows and screen edge */
-static const unsigned int gappov         = 15;  /* vert outer gap between windows and screen edge */
+static const unsigned int gappih         = 8;  /* horiz inner gap between windows */
+static const unsigned int gappiv         = 8;  /* vert inner gap between windows */
+static const unsigned int gappoh         = 8;  /* horiz outer gap between windows and screen edge */
+static const unsigned int gappov         = 8;  /* vert outer gap between windows and screen edge */
 static const int smartgaps_fact          = 1;   /* gap factor when there is only one client; 0 = no gaps, 3 = 3x outer gaps */
 #endif // VANITYGAPS_PATCH
 #if AUTOSTART_PATCH
@@ -74,8 +74,8 @@ static const int toptab                  = False;               /* False means b
 static const int bar_height              = 0;   /* 0 means derive from font, >= 1 explicit height */
 #endif // BAR_HEIGHT_PATCH
 #if BAR_PADDING_PATCH
-static const int vertpad                 = 2;  /* vertical padding of bar */
-static const int sidepad                 = 2;  /* horizontal padding of bar */
+static const int vertpad                 = 0;  /* vertical padding of bar */
+static const int sidepad                 = 0;  /* horizontal padding of bar */
 #endif // BAR_PADDING_PATCH
 #if BAR_WINICON_PATCH
 #define ICONSIZE 20    /* icon size */
@@ -182,9 +182,9 @@ static void (*bartabmonfns[])(Monitor *) = { NULL /* , customlayoutfn */ };
 #if BAR_PANGO_PATCH
 static const char font[]                 = "monospace 10";
 #else
-static const char *fonts[]               = { "Iosevka Nerd Font:size=13" };
+static const char *fonts[]               = { "Iosevka Nerd Font:size=12" };
 #endif // BAR_PANGO_PATCH
-static const char dmenufont[]            = "Iosevka Nerd Font:size=15";
+static const char dmenufont[]            = "Iosevka Nerd Font:size=12";
 
 static char c000000[]                    = "#000000"; // placeholder value
 static char normfgcolor[]                = "#cdd6f4"; // Mocha - Text
@@ -1064,9 +1064,10 @@ static const Key keys[] = {
   { SUPKEY|ControlMask, XK_w, spawn, SHCMD("$HOME/DWMScr/wallpaper.sh choose") },
   { MODKEY, XK_w, spawn, SHCMD("$HOME/DWMScr/wallpaper.sh") },
   { MODKEY|ShiftMask, XK_l, spawn, SHCMD("betterlockscreen -l blur -q") },
-  { MODKEY|ShiftMask, XK_w, spawn, SHCMD("$HOME/DWMScr/wallpaperd.sh choose") },
+  //{ MODKEY|ShiftMask, XK_W, spawn, SHCMD("$HOME/DWMScr/wallpaperd.sh choose") },
   { SUPKEY, XK_u, spawn, SHCMD("$HOME/DWMScr/blocks.sh") },
   { SUPKEY, XK_space, spawn, SHCMD("$HOME/DWMScr/dmenu.sh launcher") },
+  { MODKEY|ShiftMask, XK_u, spawn, SHCMD("$HOME/DWMScr/picomstyles.sh") },
 //{ SUPKEY, XK_space, spawn, SHCMD("j4-dmenu-desktop --dmenu='dmenu -i -fn \"Iosevka Nerd Font:size=15\" -nb \"#1e1e2e\" -nf \"#cdd6f4\" -sb \"#cba6f7\" -sf \"#1e1e2e\" -p \" Apps:\"'") },
   { MODKEY,                       XK_b,      spawn,          {.v = firefoxcmd } },
   { ControlMask, XK_space, spawn, {.v = roficmd } },

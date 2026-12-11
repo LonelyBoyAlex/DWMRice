@@ -4,7 +4,7 @@
 # ── Hellwal colors ────────────────────────────────────────────────────────────
 . "$HOME/.cache/hellwal/colors.sh"
 # ── Appearance ────────────────────────────────────────────────────────────────
-DMENU_FONT="Iosevka Nerd Font:size=15"
+DMENU_FONT="Iosevka Nerd Font:size=14"
 DMENU_BG="$color3"
 DMENU_FG="$foreground"
 DMENU_SEL_BG="$color15"
@@ -29,11 +29,11 @@ logout_cmd() {
 # ── Modes ─────────────────────────────────────────────────────────────────────
 case "$1" in
     launcher)
-        j4-dmenu-desktop --dmenu="dmenu -fn '$DMENU_FONT' -nb '$DMENU_BG' -nf '$DMENU_FG' -sb '$DMENU_SEL_BG' -sf '$DMENU_SEL_FG' -o '$DMENU_ALPHA' -p ' Apps:'"
+        j4-dmenu-desktop --dmenu="dmenu -fn '$DMENU_FONT' -nb '$DMENU_BG' -nf '$DMENU_FG' -sb '$DMENU_SEL_BG' -sf '$DMENU_SEL_FG' -o '$DMENU_ALPHA' -p ' Apps:' -l 16 -c"
         ;;
     powermenu)
         ENTRIES="󰐥  Poweroff \n󰌾  Lock \n󰜉  Reboot \n󰍃  Logout "
-        CHOICE=$(printf "%b" "$ENTRIES" | dmenu "${dmenu_args[@]}" -l 4 -c -fn "Iosevka Nerd Font:size=20" -p "  Power:")
+        CHOICE=$(printf "%b" "$ENTRIES" | dmenu "${dmenu_args[@]}" -l 4 -c -fn "Iosevka Nerd Font:size=16" -p "  Power:")
         case "$CHOICE" in
             *Lock*)     lock_cmd ;;
             *Logout*)   logout_cmd ;;

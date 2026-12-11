@@ -1,0 +1,199 @@
+@import "~/.cache/hellwal/rofi.rasi"
+//@import "~/.config/rofi/colors.rasi"
+
+* {
+  font: "Hermit Nerd Font Propo 14";
+  spacing: 0;
+  padding: 0px;
+  border:none;
+  /*background:none;
+  background:transparent;
+  background-color:transparent;
+  color:transparent;*/
+}
+
+window {
+  width: calc(90%);
+  height: calc(40%); // 15.37em;
+  border:2px;
+  border-color: @color6;
+  padding: 10px 8px;
+  border-radius: 18px;
+  background-color: transparent;
+  location: center;
+  anchor: center;
+  class: "rofi-wallpaper";
+}
+
+mainbox {
+  orientation: vertical;
+  children: [inputbar,listview];
+  border-radius: 12px;
+  padding:0px;
+  background-color: transparent;
+}
+
+/*inputbar {
+enabled:true;
+children:                    ["dummy","prompt", "dummy2"];
+background-color:@color5;
+color:@color0;
+border-radius: 16px 0px 0px 4px;
+margin: 2px 0px 24px 0px;
+}*/
+inputbar {
+    enabled:                     true;
+    expand:false;
+    spacing:                     20px;
+    padding: 15px;
+    width:40%;
+    height : 20px;
+    border-radius:               60px;
+    //background-color:            @normal-background;
+    children:                    ["dummy","realbar", "dummy2"];
+}
+realbar {
+    enabled:                     true;
+    expand:false;
+    spacing:                     0px;
+    padding: 0px;
+    width:40%;
+    height : 0px;
+    orientation:horizontal;
+    border-radius:               12px;
+    background-color:            @color14;
+    text-color:                  @color0;
+    children:                    ["prompt", "textbox-prompt-colon", "entry"];
+}
+textbox-prompt-colon {
+    enabled:                     true;
+    expand:                      false;
+    str:                         "";
+    background-color:            inherit;
+    text-color:                  inherit;
+padding:8px;
+}
+entry {
+    enabled:                     true;
+    background-color:            inherit;
+    text-color:                  inherit;
+    cursor:                      text;
+    placeholder:                 "  Search Here .. ";
+    placeholder-color:           inherit;
+padding:8px;
+}
+
+prompt {
+color: @color10 ;
+padding:8px;
+}
+
+dummy1 {
+    expand:true;
+    background-color:            transparent;
+}
+dummy2 {
+    expand:true;
+    background-color:            transparent;
+}
+
+listview {
+  orientation: horizontal;
+  columns:6;
+  lines: 1;
+  spacing: 40;
+  fixed-columns: true; //false
+  scrollbar: false;
+  background-color: transparent;
+  border:none;
+}
+
+element {
+  padding: 0px;
+  border: none; //2px;
+  background:none;
+  orientation: vertical;
+  spacing: 10;
+  children: [element-icon, element-text];
+  background-color:transparent;
+  background:none;
+}
+
+element-icon {
+  size: 250px;
+  border-radius:60px;
+  background-color: transparent;
+  background:none;
+  color:transparent;
+}
+
+element-icon.selected {
+  background:none;
+  border-radius: 12px 12px 0px 0px;
+}
+
+element.selected {
+  border-radius: 12px;
+  box-shadow: 0 0 10px 2px ;
+  background:none;
+  background-color:@color14;
+  shadow-color:@color0;
+}
+
+element-text {
+  horizontal-align: 0.5;
+  background-color: transparent;
+  background:none;
+  color:@color14;
+  padding:12px;
+  border-radius:60px;
+}
+element-text.selected {
+  background-color:@color14;
+  color:@color0;
+  text-shadow:2px 2px 2px;
+}
+
+element.alternate.normal {
+  background-color: transparent;
+  background:none;
+}
+
+
+
+/*---------------------------------*/
+element normal.normal {
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element.alternate.normal {
+    background-color: transparent;
+    text-color:       inherit;
+}
+
+element normal.urgent {
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element normal.active {
+    background-color: inherit;
+    text-color: inherit;
+}
+
+element selected.normal {
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element selected.urgent {
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element selected.active {
+    background-color: @color4;
+    text-color: @color15;
+}
+

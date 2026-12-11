@@ -53,7 +53,6 @@ dmenu_args=(
     -sb "$DMENU_SEL_BG"
     -sf "$DMENU_SEL_FG"
     -p  "$DMENU_PROMPT"
-    -i
 )
 [[ $DMENU_LINES -gt 0 ]] && dmenu_args+=(-l "$DMENU_LINES")
 
