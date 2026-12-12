@@ -27,9 +27,9 @@ dwm.normbgcolor:          #%%color0%%
 dwm.normfgcolor:          #%%foreground%%
 dwm.normbordercolor:      #%%background%%
 dwm.normfloatcolor:       #%%color4%%
-dwm.selbgcolor:           #%%color11%%
+dwm.selbgcolor:           #%%color10%%
 dwm.selfgcolor:           #%%color8%%
-dwm.selbordercolor:       #%%color4%%
+dwm.selbordercolor:       #%%color10%%
 dwm.selfloatcolor:        #%%color4%%
 
 ! dwm — title
@@ -47,7 +47,7 @@ dwm.tagsnormbgcolor:      #%%color0%%
 dwm.tagsnormfgcolor:      #%%foreground%%
 dwm.tagsnormbordercolor:  #%%color0%%
 dwm.tagsnormfloatcolor:   #%%color6%%
-dwm.tagsselbgcolor:       #%%color11%%
+dwm.tagsselbgcolor:       #%%color14%%
 dwm.tagsselfgcolor:       #%%color8%%
 dwm.tagsselbordercolor:   #%%color6%%
 dwm.tagsselfloatcolor:    #%%color6%%
@@ -65,13 +65,15 @@ dwm.urgbordercolor:       #%%color1%%
 dwm.urgfloatcolor:        #%%color1%%
 
 ! dwm — layout symbol
-dwm.ltsymbolfgcolor: #%%color8%%
-dwm.ltsymbolbgcolor: #%%color12%%
+dwm.ltsymbolfgcolor: #%%foreground%%
+dwm.ltsymbolbgcolor: #%%color0%%
 
 ! dmenu
-*dmenu.background:    #%%color0%%
-*dmenu.foreground:    #%%foreground%%
-*dmenu.selbackground: #%%color4%%
-*dmenu.selforeground: #%%background%%
+dmenu.background:    #%%color0%%
+dmenu.foreground:    #%%foreground%%
+dmenu.selbackground: #%%color4%%
+dmenu.selforeground: #%%background%%
 dmenu.font:          Iosevka Nerd Font:size=15
-*dmenu.bordercolor: #%%color4%%
+dmenu.bordercolor: #%%color4%%
+dmenu.outbackground:  #%%color1%%
+dmenu.outforeground:  #%%foreground%%
