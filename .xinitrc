@@ -59,11 +59,10 @@ export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 #$HOME/DWMScr/wallpaper.sh &
-#picom --config ~/.config/picom/redcomF2.conf &
-picom --config ~/.config/picom/bread.conf &
+picom --config $HOME/.config/picom/redcom3.conf &
+#picom --config ~/.config/picom/breadmin.conf &
 udiskie --tray &
 blueman-applet &
-dwmblocks &
 dunst &
 # Restore wallpaper and colors on login
 if [ -f "$HOME/DWMScr/currentwall.txt" ]; then
@@ -72,4 +71,5 @@ if [ -f "$HOME/DWMScr/currentwall.txt" ]; then
     hellwal -i "$wall"
     xrdb -merge "$HOME/.cache/hellwal/colors.Xresources"
 fi
+#dwmblocks &
 exec dwm
